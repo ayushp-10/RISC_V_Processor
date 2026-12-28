@@ -32,9 +32,29 @@ The [testbench](simulation/tb_riscv.sv) ran [check.hex](simulation/check.hex) an
 | Memory stores | 81 |
 | Register writes | 594 |
 
+## Synthesis and performance
+
+Vivado 2022.2 synthesized `edge_top` for the XC7Z020CLG400-1. Post-synthesis timing analysis used the [60 MHz clock constraint](constraints/clock.xdc). Vivado estimated power without a simulation activity file.
+
+| Parameter | Result |
+| --- | --- |
+| Synthesis target | XC7Z020CLG400-1 |
+| Slice LUTs | 1,487 (1,439 logic, 48 distributed RAM) |
+| Flip-flops / latches | 384 / 0 |
+| Block RAM tiles / DSP slices | 2 / 0 |
+| Post-synthesis clock target | 60 MHz (16.667 ns period) |
+| Worst negative slack (WNS) | +0.609 ns |
+| Total negative slack (TNS) | 0.000 ns |
+| Worst hold slack (WHS) | +0.045 ns |
+| Failing timing endpoints | 0 |
+| Estimated on-chip power | 110 mW (5 mW dynamic, 105 mW device static) |
+| Power estimate confidence | Low |
+
+[Utilization report](results/utilization.rpt) · [Timing report](results/timing.rpt) · [Power report](results/power.rpt)
+
 ## Virtual FPGA demonstration
 
-Both programs use the same five-stage processor with different instructions in ROM. The processor reads the virtual switches and writes the result to the LEDs. LED 15 marks a valid result. The four seven-segment digits show the decimal value.
+The virtual EDGE Artix-7 board in Makerchip Virtual FPGA Lab runs the same five-stage processor with different instructions in ROM. The processor reads the virtual switches and writes the result to the LEDs. LED 15 marks a valid result. The four seven-segment digits show the decimal value.
 
 | Program | Input | Output |
 | --- | ---: | ---: |
